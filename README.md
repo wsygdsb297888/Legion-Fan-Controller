@@ -1,111 +1,125 @@
-# Lenovo Legion 5/6 Fan Controller
+# 联想拯救者 5/6 代风扇控制器（Lenovo Legion 5/6 Fan Controller）
 
-![Stable Release](https://img.shields.io/github/v/release/Kangarroar/Legion-5-6-Fan-Controller?style=flat-square\&label=Stable)
-![Pre-release](https://img.shields.io/github/v/release/Kangarroar/Legion-5-6-Fan-Controller?include_prereleases\&style=flat-square\&label=Pre-release)
-![License](https://img.shields.io/github/license/Kangarroar/Legion-5-6-Fan-Controller?style=flat-square)
-![Issues](https://img.shields.io/github/issues/Kangarroar/Legion-5-6-Fan-Controller?style=flat-square)
-![Downloads](https://img.shields.io/github/downloads/Kangarroar/Legion-5-6-Fan-Controller/total?style=flat-square)
+![稳定版](https://img.shields.io/github/v/release/Kangarroar/Legion-5-6-Fan-Controller?style=flat-square\&label=Stable)
+![预发布版](https://img.shields.io/github/v/release/Kangarroar/Legion-5-6-Fan-Controller?include_prereleases\&style=flat-square\&label=Pre-release)
+![许可证](https://img.shields.io/github/license/Kangarroar/Legion-5-6-Fan-Controller?style=flat-square)
+![问题反馈](https://img.shields.io/github/issues/Kangarroar/Legion-5-6-Fan-Controller?style=flat-square)
+![下载量](https://img.shields.io/github/downloads/Kangarroar/Legion-5-6-Fan-Controller/total?style=flat-square)
 
-A Windows utility for custom fan control on **Lenovo Legion (Gen 5/6)** laptops.
-Based on and forked from [LegionGen5-6FanControl_WinRing_Smokeless_I-OPortsMethod](https://github.com/Z4ndyz/LegionGen5-6FanControl_WinRing_Smokeless_I-OPortsMethod).
+一款适用于 **联想拯救者（Legion 5/6 代）** 笔记本的 Windows 风扇控制工具。
+基于 [LegionGen5-6FanControl_WinRing_Smokeless_I-OPortsMethod](https://github.com/Z4ndyz/LegionGen5-6FanControl_WinRing_Smokeless_I-OPortsMethod) 分支开发。
+
+> 本项目已进行简体中文化（二次开发），界面、弹窗提示与说明文档均已翻译为中文。
 
 <img width="986" height="793" alt="image" src="https://github.com/user-attachments/assets/ea1b5436-1a6c-46d9-ad5c-b43c1c08d1b3" />
 
 ---
 
-## Requirements
+## 运行要求
 
-* Windows 10/11 (64-bit)
-* Lenovo Legion 5/6 series laptop
-* Administrator privileges
+* Windows 10/11（64 位）
+* 联想拯救者 5/6 代系列笔记本
+* 管理员权限
 * .NET 6.0 Desktop Runtime
-* PawnIO 
+* PawnIO
 
 ---
 
-## Installation
+## 安装与使用
 
-1. Download the latest release from the [Releases page](https://github.com/Kangarroar/Legion-5-6-Fan-Controller/releases)
-2. Extract the ZIP file
-3. Right-click `LenovoFanController.exe` → **Run as administrator**
-4. Follow the setup steps shown for PawnIO
+1. 从 [Releases 页面](https://github.com/Kangarroar/Legion-5-6-Fan-Controller/releases) 下载最新版本
+2. 解压 ZIP 文件
+3. 右键 `LenovoFanController.exe` → **以管理员身份运行**
+4. 按界面提示完成 PawnIO 的安装步骤
 
-You may check the [Wiki](https://github.com/Kangarroar/Legion-Fan-Controller/wiki) for more info.
-> Use at your own risk.
+更多信息可查看 [Wiki](https://github.com/Kangarroar/Legion-Fan-Controller/wiki)。
+> 使用风险请自行承担。
 
 ---
 
-Original README.md
-LegionGen5-6FanControl_WinRing_Smokeless_I-OPortsMethod
+## 中文化说明
+
+当前中文分支主要修改：
+
+* `Lenovo Fan Controller/MainWindow.xaml`：主界面标题、模式按钮、监控卡片、风扇曲线编辑器、高级设置、加载/保存配置及托盘菜单
+* `Lenovo Fan Controller/MainWindow.xaml.cs`：设置对话框、PawnIO 安装引导、首次运行提示、错误与确认弹窗、曲线编辑节点弹窗
+* `Lenovo Fan Controller/FirstRunHelper.cs`：首次运行安全警告
+* `Lenovo Fan Controller/Hardware/PawnIOInstaller.cs`：PawnIO 安装进度提示
+* `Lenovo Fan Controller/Package.appxmanifest`：应用显示名称与描述
+* `FanControl/FanControl/Window1.xaml`：旧版界面中的可见标签
+
+内部配置键名、注册表键名、模式标识（`balanced` / `performance` / `quiet`）以及配置文件路径保持原样，避免破坏已有配置兼容性。
+
+---
+
+## 原版 README — LegionGen5-6FanControl_WinRing_Smokeless_I-OPortsMethod
+
 ```
-Method of controlling Fans on Lenovo Legions Gen 5/6
+联想拯救者 5/6 代风扇控制方法
 
-Make sure to run the app (.exe) as ADMIN otherwise IT WON'T WORK.
-Make sure WinRing0x64.sys is not blocked from being used on your system otherwise the app
-won't work.
+请务必以管理员身份运行程序（.exe），否则无法工作。
+请确保系统中的 WinRing0x64.sys 没有被阻止使用，否则程序无法工作。
 
-Use the fan_config.txt files values near the .exe after building the sollution
+构建解决方案后，将 fan_config.txt 中的数值文件放在 .exe 附近使用。
 
-This project was done in my free time wanting to move away from RwDrv.sys and using a driver
-that is less prone to throw IRQL errors and BSODS.
-Previously i used LFC (Legion Fan Control by Rodpad) before using a script to control
-fans that was still using RwDrv.sys albeit in a more secure manner.
-Huge thanks to SmokelessCPU for allowing me to share the files with you and of course by
-exposing a way to make use of WinRing0x64.sys and I/O ports to write and read from the EC.
+这个项目是我利用空闲时间完成的，目的是摆脱 RwDrv.sys，改用更不容易触发
+IRQL 错误和蓝屏（BSOD）的驱动。
+在此之前，我使用的是 LFC（Rodpad 开发的 Legion Fan Control），之后改用脚本
+控制风扇，不过脚本仍然使用 RwDrv.sys，只是方式更安全一些。
+非常感谢 SmokelessCPU 允许我分享这些文件，并提供了通过 WinRing0x64.sys 和
+I/O 端口读写 EC 的方法。
 https://github.com/SmokelessCPUv2
-Huge thanks to @akillisandalye on Discord for helping me with EC mapping.
+非常感谢 Discord 上的 @akillisandalye 帮助我完成 EC 映射。
 
-Disclaimer : Since i don't own a Legion Gen 5 i might not be able to bugfix it nor i'm
-interested right now, someone could pick up this code and do said fixes.
-Tested on my Legion Gen 6 Legion 5 Pro and it works flawlessly.
+免责声明：由于我并没有 Legion 5 代机型，可能无法修复相关问题，目前也没有
+精力处理；其他人可以接手这份代码并完成修复。
+在我自己的 Legion 6 代 Legion 5 Pro 上测试可以完美运行。
 
-Fan Curves are checked and adjust themselves if needed every 15 seconds, if you build the source
-yourself you can change the timer in main to a lower value.
+风扇曲线每 15 秒检查一次，并按需自动调整；如果你自行编译源码，可以在 main
+函数中把定时器改小。
 
-You can set fan curves for Fn+Q modes as follow
-Quiet Mode (1), Balanced Mode (2), and Performance and Custom mode (3/255) will share the same fan curve.
-I could have separated them but i kept them the same curve since Legion Laptops do the same anyway.
+你可以按 Fn+Q 模式分别设置风扇曲线：
+安静模式（1）、默认模式（2），性能和自定义模式（3/255）共用同一条风扇曲线。
+我原本可以把它们分开，但考虑到拯救者笔记本本身的逻辑也是如此，所以保持同一条曲线。
 
-Modify the value of legion_gen in the fan_config.txt files to corespond to your legion generation
-5 or 6.
+修改 fan_config.txt 文件中的 legion_gen 数值，以对应你的拯救者代数：
+5 或 6。
 
-Fan RPM values can be a minimum of 0. i suggest to not use more than 5000, 4400 is lenovo max default
-in curves, but turbo is usually 5000 range, even if set higher fans will go
-only as fast as they can spin.
+风扇 RPM 最小可以设为 0。建议不要超过 5000，联想默认曲线最高为 4400，
+而狂暴模式的转速通常在 5000 左右；即使设置得更高，风扇也只会以能达到的最高转速运转。
 
-The other values in the config files i provided corespond to my fancurves
+我提供的配置文件里其余数值对应我的风扇曲线：
 
-        # Number of points : 9
-        # Acceleration/Deceleration Values will be 2
-        # CPU Temps Ramp Up        11 45 55 60 65 70 75 80 90
-        # Cpu Temps Ramp Down      10 43 53 58 63 68 73 78 87
-        # Gpu Temps Ramp Up        11 50 55 60 63 66 69 72 75
-        # Gpu Temps Ramp Down      10 48 53 58 61 63 67 70 73
-        # Heatsink Temps Ramp Up   11 50 55 65 70 75 80 85 90
-        # Heatsink Temps Ramp Down 10 48 53 63 68 73 78 83 85
-        # RPM Quiet                0 0 0    1800 2500 3200 3500 3800 4400       
-        # RPM Balanced             0 0 2200 3200 3500 3800 4100 4400 4700
-        # RPM Performance/Custom   0 0 2200 3600 3900 4200 4500 4800 5000
+        # 节点数量：9
+        # 加速/减速值：2
+        # CPU 升温曲线温度节点   11 45 55 60 65 70 75 80 90
+        # CPU 降温曲线温度节点   10 43 53 58 63 68 73 78 87
+        # GPU 升温曲线温度节点   11 50 55 60 63 66 69 72 75
+        # GPU 降温曲线温度节点   10 48 53 58 61 63 67 70 73
+        # 散热器升温曲线温度节点 11 50 55 65 70 75 80 85 90
+        # 散热器降温曲线温度节点 10 48 53 63 68 73 78 83 85
+        # 安静模式 RPM          0 0 0    1800 2500 3200 3500 3800 4400
+        # 默认模式 RPM          0 0 2200 3200 3500 3800 4100 4400 4700
+        # 性能/自定义模式 RPM   0 0 2200 3600 3900 4200 4500 4800 5000
 
-Disclaimer regarding fan config files
+关于风扇配置文件的免责声明：
 
-Do not use more than 9 points otherwise they'll be ignored and issues might be arised, I didn't
-test that extensively. Using less points than 9 should be fine since i did some padding and checks
-and it seemed ok but i didn't have the time nor energy to fully go throughly.
+不要使用超过 9 个节点，否则这些设置会被忽略，并可能引发问题。我没有进行过
+大量测试。使用少于 9 个节点应该没问题，因为我做了一些填充和检查，看起来
+是正常的，但我没有时间和精力做完整验证。
 
-Second Disclaimer regarding fan config files
-If the RPM values ar not in ascending order, or the ramp up and ramp down temps not abiding
-to an ascending order too fan curves won't work properly. Please make sure to use the rpm
-values in an ascending order and ramp up and ramp down values too. Also please make sure
-to have each ramp up value paired with a ramp down value that is smaller than the one it's paired
-with. Hopefully the config files i provided represent a clear example.
+关于风扇配置文件的第二条免责声明：
 
-There are some binaries built already but it would be better if everyone compiled them themselves
-because Windows might flag them.
-You can find them at FanControl/FanControl/bin/Debug/net8.0
+如果 RPM 数值不是递增顺序，或者升温/降温温度节点不是递增顺序，风扇曲线就
+无法正常工作。请确保 RPM 数值以及升温和降温数值都按递增顺序排列。另外，
+请确保每一对升温值对应的降温值都比它小。希望我提供的配置文件能作为清晰示例。
 
-App was built with net8.0.
-Files that should be present to have the App Running are
+仓库中已经提供了一些编译好的二进制文件，但最好还是自己编译，因为 Windows
+可能会将它们标记为风险文件。
+你可以在 `FanControl/FanControl/bin/Debug/net8.0` 找到它们。
+
+应用使用 net8.0 构建。
+运行应用所需文件如下：
 
 runtimes
 fan_config_balanced.txt
@@ -123,13 +137,11 @@ WinRing0x64.dll
 WinRing0x64.dll
 WinRing0x64.sys
 
-#Added an archive with a debug version .exe, this one will still apply FanCurves but
-it will also display them.
-If you use less fan curve points but see 10(int) and 0xA fan points always don't worry
-Because i use padding up to this value, your curve will still be the same, and remember
-don't use more than 9 points.
-# 
+# 额外提供了一个调试版 .exe 压缩包，它仍然会应用风扇曲线，但也会显示曲线数值。
+如果你使用了少于 9 个风扇曲线节点，却看到 10（整数）和 0xA 个节点，不用担心，
+因为我填充到了这个长度；你的曲线本身不会改变，只要记住不要使用超过 9 个节点。
+#
 
-Feel free to fork this and modify it as long as you provide the LICENSE.md
+欢迎随意 Fork 和修改，只要保留 LICENSE.md 即可。
 
-### I don't plan on doing an GUI nor do i have the experience for it, at least not right now, maybe ever so don't wait for it. ###
+### 我目前不打算做图形界面，也没有这方面的经验，至少现在没有，以后可能也不会有，所以不用等。 ###
