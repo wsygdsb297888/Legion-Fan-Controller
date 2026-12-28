@@ -1,0 +1,11 @@
+fan_curve_points : 9
+fan_accl_value : 3
+fan_deccl_value : 4
+hysteresis : 4
+fan_rpm_points : 0 0 0 1500 1800 2100 2400 2700 3000
+cpu_temps_ramp_up : 30 45 55 60 65 70 75 80 85
+cpu_temps_ramp_down : 28 43 53 58 63 68 73 78 83
+gpu_temps_ramp_up : 30 45 55 60 65 70 75 80 85
+gpu_temps_ramp_down : 28 43 53 58 63 68 73 78 83
+hst_temps_ramp_up : 30 45 55 65 70 75 80 85 90
+hst_temps_ramp_down : 28 43 53 63 68 73 78 83 85
