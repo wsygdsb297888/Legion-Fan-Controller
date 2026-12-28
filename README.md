@@ -7,9 +7,13 @@
 ![下载量](https://img.shields.io/github/downloads/Kangarroar/Legion-5-6-Fan-Controller/total?style=flat-square)
 
 一款适用于 **联想拯救者（Legion 5/6 代）** 笔记本的 Windows 风扇控制工具。
-基于 [LegionGen5-6FanControl_WinRing_Smokeless_I-OPortsMethod](https://github.com/Z4ndyz/LegionGen5-6FanControl_WinRing_Smokeless_I-OPortsMethod) 分支开发。
+基于 [Kangarroar/Legion-Fan-Controller](https://github.com/Kangarroar/Legion-Fan-Controller) 分支开发，其上游为 [LegionGen5-6FanControl_WinRing_Smokeless_I-OPortsMethod](https://github.com/Z4ndyz/LegionGen5-6FanControl_WinRing_Smokeless_I-OPortsMethod)。
 
-> 本项目已进行简体中文化（二次开发），界面、弹窗提示与说明文档均已翻译为中文。
+> **非官方简体中文版声明**
+>
+> 本仓库是基于 [Kangarroar/Legion-Fan-Controller](https://github.com/Kangarroar/Legion-Fan-Controller) 的第三方简体中文汉化版本，**与原作者无关**，也不代表原作者立场。
+> 原项目及其中依赖的驱动、二进制文件版权归各自作者所有；本仓库仅对界面、弹窗提示与说明文档做简体中文翻译，并沿用原项目的 **GNU GPLv3** 许可证（见 [LICENSE.md](LICENSE.md)）。
+> 本工具涉及风扇 EC 硬件控制，仅适用于联想拯救者 5/6 代机型，使用风险请自行承担；原版功能问题请前往原项目仓库反馈。
 
 <img width="986" height="793" alt="image" src="https://github.com/user-attachments/assets/ea1b5436-1a6c-46d9-ad5c-b43c1c08d1b3" />
 
